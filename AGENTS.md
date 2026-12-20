@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business facts (name, phone, address, map and WhatsApp links) live only in `src/lib/site.ts`; pages import them. Why: one place to update when details change.
+- The enquiry form's rules live in `src/lib/enquiry.ts` and are shared by the browser form and the server function; storage and notification live in `src/lib/enquiry.server.ts`. Why: one validation source and one backend integration point.
+- Shared site chrome and sections live in `src/components/site/`; colours, fonts and shadows are tokens in `src/styles.css`. Why: keeps pages consistent.
